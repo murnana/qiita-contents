@@ -1,11 +1,11 @@
 ---
-title: 'AI時代でも、技術記事は自分でも書きたい'
+title: AI時代でも、技術記事は自分でも書きたい
 tags:
-  - 'AI'
-  - 'ポエム'
+  - AI
+  - ポエム
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-24T07:17:17+09:00'
+id: 41559b2a95dec901a6f9
 organization_url_name: null
 slide: false
 ignorePublish: false
