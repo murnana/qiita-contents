@@ -7,14 +7,13 @@ Qiita CLI を使用してQiitaへ技術記事を管理・公開するための�
 - 📝 Qiita CLI による記事管理
 - 🔍 textlint による日本語文章校正
 - 🚀 GitHub Actions による Qiita への自動公開
-- 🐳 統一された開発環境のための DevContainer サポート
 - 📋 reviewdog によるプルリクエストレビュー自動化
 
 ## クイックスタート
 
 ### 前提条件
 
-- Node.js (`.devcontainer/devcontainer.json` で指定)
+- Node.js (`package.json` の `volta.node` で指定)
 - Qiita アカウントと API トークン
 
 ### インストール
@@ -67,7 +66,6 @@ qiita-contents/
 ├── .github/workflows/     # CI/CD ワークフロー
 │   ├── publish.yml       # main ブランチへの push 時に Qiita へ自動公開
 │   └── proofreading.yml  # reviewdog による PR 文章校正
-├── .devcontainer/        # DevContainer 設定
 ├── assets/               # 記事の画像とソースファイル
 │   └── {記事スラッグ}/
 │       ├── sources/      # 編集可能な元のアセット
@@ -137,15 +135,11 @@ published: false
 - `textlint-rule-preset-ja-technical-writing`: 日本語技術文書ルール
 - Qiita 固有の構文（例: `:::details`）のカスタムルール
 
-## 開発環境
-
-このプロジェクトには、異なるマシン間で統一された開発環境を実現するための DevContainer 設定が含まれています。コンテナにはコンテンツ作成・編集に必要なすべてのツールと拡張機能が含まれています。
-
 ## 設定ファイル
 
 - `.textlintrc`: textlint のルールと設定
 - `qiita.config.json`: Qiita CLI 設定（プレビューサーバーのポートなど）
-- `.devcontainer/devcontainer.json`: 開発コンテナのセットアップ
+- `package.json`: 依存関係と Node.js のバージョン（`volta.node`）
 
 ## コントリビューション
 

@@ -20,7 +20,7 @@ Qiita content management repository for managing and publishing technical articl
 - `npx qiita new <filename>` - Create new article template
 
 ### Development Environment
-- Unified development environment using DevContainer
+- Node.js version is pinned in `package.json` (`volta.node`, used by Volta and GitHub Actions)
 - `npm ci` - Install dependencies (recommended over npm install for CI)
 
 ## Architecture and Structure
