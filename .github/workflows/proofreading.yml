@@ -5,7 +5,6 @@ on:
     branches:
       - main
     paths:
-      - '.devcontainer/**'
       - '.github/workflows/proofreading.yml'
       - 'public/**.md'
       - 'package.json'
@@ -28,18 +27,24 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        uses: actions/checkout@v7.0.1
 
       - name: Setup reviewdog
-        uses: reviewdog/action-setup@d8a7baabd7f3e8544ee4dbde3ee41d0011c3a93f #v1.5.0
+        uses: reviewdog/action-setup@v1.5.0
         with:
           reviewdog_version: latest
 
-      - name: Run Dev Container
-        uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca #v0.3.1900000450
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.2.0
         with:
-          configFile: "./.devcontainer/devcontainer.json"
-          runCmd: npx textlint -f checkstyle './public/*.md' >> .textlint.log
+          node-version-file: package.json
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run textlint
+        run: npx textlint -f checkstyle './public/*.md' >> .textlint.log
 
       - name: Run reviewdog
         if: failure()

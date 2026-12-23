@@ -8,7 +8,6 @@
 # 対象:
 #   1. npm パッケージ（devDependencies と dependencies）
 #   2. GitHub Actions ワークフロー
-#   3. Docker イメージ（.devcontainer/Dockerfile）
 #
 # 更新頻度:
 #   - 毎週月曜日に自動チェック
@@ -58,7 +57,6 @@ updates:
   #   - actions/setup-node
   #   - github/codeql-action
   #   - softprops/action-gh-release
-  #   - devcontainers/ci
   #   など、すべてのアクション
   # ---------------------------------------------------------------------------
   - package-ecosystem: "github-actions"
@@ -74,27 +72,5 @@ updates:
 
     # クールダウン期間
     # アクション公開から 7 日経過するまで更新 PR を作成しない
-    cooldown:
-      default-days: 7
-
-  # ---------------------------------------------------------------------------
-  # Docker イメージの自動更新
-  # ---------------------------------------------------------------------------
-  # .devcontainer/Dockerfile のベースイメージ (FROM) を監視し、
-  # 更新可能なバージョンがある場合はプルリクエストを作成します。
-  # ---------------------------------------------------------------------------
-  - package-ecosystem: "docker"
-    directory: "/.devcontainer"
-    schedule:
-      interval: "weekly"
-      day: "saturday"
-      timezone: "Asia/Tokyo"
-
-    # プルリクエストのアサイン先
-    assignees:
-      - "murnana"
-
-    # クールダウン期間
-    # イメージ公開から 7 日経過するまで更新 PR を作成しない
     cooldown:
       default-days: 7
